@@ -1,0 +1,7 @@
+out/
+out-verify/
+out-node22/
+transcripts/
+node_modules/
+*.log
+.env

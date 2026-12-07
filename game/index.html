@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08131f">
+  <meta name="description" content="星潮拾音，一段关于探索、倾听与归航的原创离线太空旅程。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <title>星潮拾音 · Tideglass</title>
+</head>
+<body>
+  <main id="cockpit">
+    <canvas id="universe" aria-label="星域和星球表面，可点击设定航点" tabindex="0"></canvas>
+    <header id="flight-header">
+      <div class="identity"><span class="ship-mark" aria-hidden="true">⌁</span><div><strong>星潮拾音</strong><span>Tideglass / 勘探艇「听潮」</span></div></div>
+      <div id="mission-status"><span>远航任务</span><strong id="objective">寻找三枚共鸣种子</strong><small id="mission-detail">扫描星球，追寻潮汐信号。</small></div>
+      <nav aria-label="驾驶舱菜单"><button id="chart-button" title="星图 M">星图 <kbd>M</kbd></button><button id="journal-button" title="发现日志 J">日志 <kbd>J</kbd></button><button id="sound-button" aria-pressed="false">声音：开</button><button id="pause-button" title="暂停 Esc">暂停</button></nav>
+    </header>
+    <section id="telemetry" aria-label="飞船资源">
+      <div><label for="fuel-meter">燃料 <b id="fuel-value">100</b></label><meter id="fuel-meter" min="0" max="100" value="100"></meter></div>
+      <div><label for="hull-meter">船体 <b id="hull-value">100</b></label><meter id="hull-meter" min="0" max="100" value="100"></meter></div>
+      <div><label for="charge-meter">扫描能量 <b id="charge-value">100</b></label><meter id="charge-meter" min="0" max="100" value="100"></meter></div>
+      <div class="cargo"><span>矿晶 <b id="ore-value">0</b></span><span>种子 <b id="seed-value">0 / 3</b></span><span id="clock">18:00</span></div>
+    </section>
+    <aside id="navigation" class="instrument"><div class="panel-title"><h2 id="nav-title">附近星体</h2><span id="sector-label">折光星域</span></div><div id="destination-list"></div><div id="nav-note">点击目的地自动巡航；键盘接管可随时改变航向。</div></aside>
+    <aside id="recent-log" class="instrument"><div class="panel-title"><h2>发现日志</h2><button id="all-log-button" aria-label="打开全部发现日志">全部</button></div><div id="log-entries"></div></aside>
+    <div id="location"><span id="location-kind">折光星域</span><strong id="location-name">出发锚地</strong><span id="location-description">未知的回声，正在等待回应。</span></div>
+    <div id="notification" role="status" aria-live="polite"></div>
+    <section id="context-action" class="instrument"><div><strong id="context-title">航行准备就绪</strong><span id="context-description">前往霜穹，扫描它的表面。</span></div><div id="action-buttons"></div></section>
+    <footer id="control-strip"><span><kbd>WASD</kbd> 驾驶</span><span><kbd>Space</kbd> 制动</span><span><kbd>Shift</kbd> 加力</span><span><kbd>Q</kbd> 扫描</span><span><kbd>E</kbd> 交互</span><span><kbd>M</kbd> 星图</span><span>点击地图设航点</span></footer>
+    <div id="modal-layer" hidden></div>
+    <div id="start-screen">
+      <section class="start-copy"><h1>星潮拾音</h1><p class="english-title">Tideglass</p><p class="story">恒星正在退潮。<br>你是最后一位仍愿意倾听的人。</p><p>驾驶「听潮」驶向三颗陌生星球，收集共鸣种子，<br>重新点亮失落的潮汐信标，把这片星空的声音带回家。</p><div class="start-actions"><button id="start-button" class="primary">开始远航</button><button id="continue-button" hidden>继续航程</button></div><p class="start-hint">键盘驾驶，也可点击星体自动巡航。<br>首次航程约 8–12 分钟；进度会在本机自动保存。</p></section>
+      <div class="start-coordinate">折光星域<br>信号源：尚未确认</div>
+    </div>
+  </main>
+  <script src="src/world.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/expedition.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/interface.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
